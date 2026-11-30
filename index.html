@@ -79,7 +79,21 @@ footer{padding:32px 0 48px;text-align:center;color:var(--muted);font-size:10px;l
  .cake-panel{padding:24px 12px}
  .candles{gap:5px;width:max-content;max-width:96%}
  .candle{flex-basis:8px;width:8px;min-width:8px;height:41px}
+ .music-control {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  z-index: 9999;
+  background: var(--accent);
+  color: #17252d;
+  border: none;
+  border-radius: 30px;
+  padding: 11px 17px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
 }
+ }
 </style>
 </head>
 <body>
@@ -90,7 +104,7 @@ footer{padding:32px 0 48px;text-align:center;color:var(--muted);font-size:10px;l
   <div class="eyebrow">Per Mattia · con amore</div>
   <h1>Buon<br>compleanno</h1>
   <p>Tre anni di avventure, risate, musica, viaggi e ricordi. E ancora tante pagine da vivere insieme.</p>
-  <a class="btn" href="#nostra-storia">Entra nella nostra storia ↓</a>
+<a class="btn" id="startMusic" href="#nostra-storia">Entra nella nostra storia</a>
 </section>
 
 <section id="nostra-storia">
@@ -244,6 +258,35 @@ async function startMic(){
 }
 micBtn.addEventListener('click',startMic);
 allBtn.addEventListener('click',finish);
+ // MUSICA DI SOTTOFONDO
+const birthdayMusic = new Audio('musica.mp3');
+birthdayMusic.loop = true;
+birthdayMusic.volume = 0.25;
+
+// Pulsante pausa/riproduci
+const musicControl = document.createElement('button');
+musicControl.textContent = 'Ⅱ Musica';
+musicControl.className = 'music-control';
+
+document.body.appendChild(musicControl);
+
+// Avvio quando si entra nella storia
+document.getElementById('startMusic')?.addEventListener('click', () => {
+  birthdayMusic.play().catch(() => {
+    musicControl.textContent = '▶ Riproduci musica';
+  });
+});
+
+// Pausa e ripresa
+musicControl.addEventListener('click', () => {
+  if (birthdayMusic.paused) {
+    birthdayMusic.play();
+    musicControl.textContent = 'Ⅱ Pausa';
+  } else {
+    birthdayMusic.pause();
+    musicControl.textContent = '▶ Riproduci';
+  }
+});
 </script>
 </body>
 </html>
